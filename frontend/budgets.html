@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Budget Management — Set monthly category budgets, track spending, and receive alerts.">
+    <title>Budget Management — ExpenseWise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="sidebar-brand-text">ExpenseWise<small>Finance Manager</small></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <div class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></div>
+            <div class="nav-section-title" style="margin-top:12px">Transactions</div>
+            <div class="nav-item"><a href="add-transaction.html" class="nav-link"><i class="fas fa-plus-circle"></i> Add Transaction</a></div>
+            <div class="nav-item"><a href="transactions.html" class="nav-link"><i class="fas fa-list-alt"></i> History</a></div>
+            <div class="nav-section-title" style="margin-top:12px">Budget</div>
+            <div class="nav-item"><a href="budgets.html" class="nav-link active"><i class="fas fa-wallet"></i> Manage Budgets</a></div>
+            <div class="nav-section-title" style="margin-top:12px">Analytics</div>
+            <div class="nav-item"><a href="reports.html" class="nav-link"><i class="fas fa-chart-bar"></i> Reports</a></div>
+            <div class="nav-section-title" style="margin-top:12px">Account</div>
+            <div class="nav-item"><a href="profile.html" class="nav-link"><i class="fas fa-user-circle"></i> Profile</a></div>
+            <div class="nav-item"><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Settings</a></div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar" id="sidebar-user-avatar">U</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="sidebar-user-name">Loading…</div>
+                    <div class="sidebar-user-role">Personal Account</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="nav-link" style="width:100%;background:none;border:none;cursor:pointer;margin-top:4px;color:rgba(255,100,100,0.7)">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button id="sidebar-toggle" class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+                <div class="page-title"><i class="fas fa-wallet" style="margin-right:8px;color:var(--primary)"></i>Budget Management</div>
+            </div>
+            <div class="navbar-right">
+                <button class="btn btn-icon btn-outline" onclick="toggleTheme()"><i class="fas fa-moon theme-icon"></i></button>
+                <button class="btn btn-primary btn-sm" onclick="openModal()">
+                    <i class="fas fa-plus"></i> Set Budget
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- Alert Banner -->
+            <div id="budget-alert-banner" class="hidden" style="margin-bottom:20px"></div>
+
+            <!-- Summary Stats -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px">
+                <div class="stat-card balance animate-item">
+                    <div class="stat-icon balance"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-label">Total Budget</div>
+                    <div class="stat-value" id="total-budget">—</div>
+                </div>
+                <div class="stat-card expense animate-item">
+                    <div class="stat-icon expense"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="stat-label">Total Spent</div>
+                    <div class="stat-value" id="total-spent">—</div>
+                </div>
+                <div class="stat-card income animate-item">
+                    <div class="stat-icon income"><i class="fas fa-piggy-bank"></i></div>
+                    <div class="stat-label">Remaining</div>
+                    <div class="stat-value" id="total-remaining">—</div>
+                </div>
+                <div class="stat-card savings animate-item">
+                    <div class="stat-icon savings"><i class="fas fa-bell"></i></div>
+                    <div class="stat-label">Active Alerts</div>
+                    <div class="stat-value" id="alerts-count">0</div>
+                </div>
+            </div>
+
+            <!-- Month/Year Selector -->
+            <div class="card" style="margin-bottom:20px">
+                <div class="card-body" style="padding:16px">
+                    <div class="d-flex align-center gap-12 flex-wrap">
+                        <span style="font-weight:600;color:var(--text-secondary);font-size:0.875rem">Viewing budgets for:</span>
+                        <select id="month-selector" class="form-control" style="width:140px"></select>
+                        <select id="year-selector" class="form-control" style="width:100px"></select>
+                        <span style="font-size:0.8rem;color:var(--text-muted)">
+                            <i class="fas fa-info-circle"></i> Budgets are monthly per category
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Cards -->
+            <div id="budgets-container">
+                <div class="d-flex align-center gap-8" style="padding:60px;justify-content:center">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Budget Modal -->
+<div id="budget-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-wallet" style="margin-right:8px;color:var(--primary)"></i>Set Monthly Budget</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="budget-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select id="budget-category" class="form-control">
+                        <option value="">Select category</option>
+                        <option value="FOOD">🍔 Food</option>
+                        <option value="TRAVEL">✈️ Travel</option>
+                        <option value="SHOPPING">🛍️ Shopping</option>
+                        <option value="BILLS">📄 Bills</option>
+                        <option value="HEALTH">🏥 Health</option>
+                        <option value="EDUCATION">🎓 Education</option>
+                        <option value="ENTERTAINMENT">🎬 Entertainment</option>
+                        <option value="OTHER">⚙️ Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Budget Amount (₹) *</label>
+                    <input type="number" id="budget-amount" class="form-control" placeholder="e.g. 5000" min="1" step="100">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div class="form-group">
+                        <label class="form-label">Month *</label>
+                        <select id="budget-month" class="form-control">
+                            <option value="1">January</option><option value="2">February</option>
+                            <option value="3">March</option><option value="4">April</option>
+                            <option value="5">May</option><option value="6">June</option>
+                            <option value="7">July</option><option value="8">August</option>
+                            <option value="9">September</option><option value="10">October</option>
+                            <option value="11">November</option><option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Year *</label>
+                        <input type="number" id="budget-year" class="form-control" min="2000" max="2030">
+                    </div>
+                </div>
+                <div style="padding:12px;background:rgba(99,102,241,0.06);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-secondary)">
+                    <i class="fas fa-info-circle" style="color:var(--primary);margin-right:6px"></i>
+                    Budget alerts fire at <strong>80%</strong> (warning) and <strong>100%</strong> (critical).
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button type="submit" id="budget-submit-btn" class="btn btn-primary" onclick="document.getElementById('budget-form').requestSubmit()">
+                <i class="fas fa-plus"></i> Set Budget
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="js/utils.js"></script>
+<script src="js/budgets.js"></script>
+</body>
+</html>

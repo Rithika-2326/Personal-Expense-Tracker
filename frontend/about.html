@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About ExpenseWise — A full-stack Personal Expense Tracker built with Spring Boot, MySQL, and Chart.js.">
+    <title>About — ExpenseWise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: var(--gradient-hero); }
+        .about-page { min-height: 100vh; color: white; }
+        .nav-public { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.15); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: white; font-family: var(--font-heading); font-weight: 700; }
+        .nav-brand-icon { width: 34px; height: 34px; background: var(--gradient-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; }
+        .about-hero { padding: 120px 24px 60px; text-align: center; max-width: 700px; margin: 0 auto; }
+        .about-hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; }
+        .about-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+        .about-content { background: var(--bg-primary); color: var(--text-primary); padding: 60px 24px; }
+        .about-container { max-width: 1000px; margin: 0 auto; }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 32px; }
+        .tech-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; text-align: center; transition: var(--transition); }
+        .tech-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+        .tech-icon { font-size: 2rem; margin-bottom: 12px; }
+        .tech-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+        .tech-desc { font-size: 0.8rem; color: var(--text-muted); }
+        .api-table th { background: var(--bg-hover); }
+        .features-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .features-list li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+        .features-list li i { color: var(--success); }
+    </style>
+</head>
+<body>
+    <div class="about-page">
+        <!-- Navbar -->
+        <nav class="nav-public">
+            <div class="nav-brand">
+                <div class="nav-brand-icon"><i class="fas fa-chart-pie"></i></div>
+                <span>ExpenseWise</span>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button class="btn btn-outline btn-sm" style="color:white;border-color:rgba(255,255,255,0.25)" onclick="toggleTheme()">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <a href="index.html" class="btn btn-outline btn-sm" style="color:white;border-color:rgba(255,255,255,0.25)">Home</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="auth-bg-orb auth-bg-orb-1"></div>
+        <div class="auth-bg-orb auth-bg-orb-2"></div>
+        <div class="about-hero animate-slide-up">
+            <div style="font-size:3rem;margin-bottom:16px">💸</div>
+            <h1>About ExpenseWise</h1>
+            <p>A full-stack Personal Expense Tracker and Budget Management System built as a comprehensive portfolio project using modern enterprise technologies.</p>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content">
+            <div class="about-container">
+
+                <!-- Features -->
+                <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:20px">✨ Features</h2>
+                <ul class="features-list" style="margin-bottom:48px">
+                    <li><i class="fas fa-check-circle"></i> JWT Authentication & BCrypt encryption</li>
+                    <li><i class="fas fa-check-circle"></i> Income & Expense transaction tracking</li>
+                    <li><i class="fas fa-check-circle"></i> 10 spending categories</li>
+                    <li><i class="fas fa-check-circle"></i> Monthly budget management per category</li>
+                    <li><i class="fas fa-check-circle"></i> Budget alerts at 80% & 100% thresholds</li>
+                    <li><i class="fas fa-check-circle"></i> Interactive Pie, Bar & Line charts</li>
+                    <li><i class="fas fa-check-circle"></i> Search, filter, sort, paginate transactions</li>
+                    <li><i class="fas fa-check-circle"></i> Export to CSV and Excel</li>
+                    <li><i class="fas fa-check-circle"></i> Dark mode & Light mode</li>
+                    <li><i class="fas fa-check-circle"></i> Responsive mobile layout</li>
+                    <li><i class="fas fa-check-circle"></i> Role-based access control (User/Admin)</li>
+                    <li><i class="fas fa-check-circle"></i> 11 full pages + RESTful API</li>
+                </ul>
+
+                <!-- Tech Stack -->
+                <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px">🛠️ Technology Stack</h2>
+                <p style="color:var(--text-secondary);margin-bottom:20px">Enterprise-grade technologies for a production-ready application</p>
+
+                <div class="tech-grid">
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">🍃</div>
+                        <div class="tech-name">Spring Boot 3</div>
+                        <div class="tech-desc">Java backend with REST APIs, Spring Security, and JPA</div>
+                    </div>
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">🐬</div>
+                        <div class="tech-name">MySQL 8</div>
+                        <div class="tech-desc">Relational database with JPA/Hibernate ORM</div>
+                    </div>
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">🔐</div>
+                        <div class="tech-name">JWT + BCrypt</div>
+                        <div class="tech-desc">Stateless authentication with encrypted passwords</div>
+                    </div>
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">📊</div>
+                        <div class="tech-name">Chart.js 4</div>
+                        <div class="tech-desc">Interactive doughnut, bar, and line charts</div>
+                    </div>
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">🎨</div>
+                        <div class="tech-name">Vanilla CSS</div>
+                        <div class="tech-desc">Custom design system with dark mode support</div>
+                    </div>
+                    <div class="tech-card animate-item">
+                        <div class="tech-icon">📦</div>
+                        <div class="tech-name">Apache POI</div>
+                        <div class="tech-desc">Excel export for financial reports</div>
+                    </div>
+                </div>
+
+                <!-- API Endpoints -->
+                <h2 style="font-size:1.5rem;font-weight:800;margin:48px 0 16px">🔌 API Endpoints</h2>
+                <div class="table-wrapper">
+                    <table class="data-table api-table">
+                        <thead>
+                            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="badge" style="background:rgba(16,185,129,0.1);color:#059669">POST</span></td><td><code>/api/auth/register</code></td><td>Register user</td><td>Public</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(16,185,129,0.1);color:#059669">POST</span></td><td><code>/api/auth/login</code></td><td>Login + JWT</td><td>Public</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/dashboard</code></td><td>Dashboard summary</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/transactions</code></td><td>List with filters</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(16,185,129,0.1);color:#059669">POST</span></td><td><code>/api/transactions</code></td><td>Create transaction</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(245,158,11,0.1);color:#d97706">PUT</span></td><td><code>/api/transactions/{id}</code></td><td>Update transaction</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(239,68,68,0.1);color:#dc2626">DEL</span></td><td><code>/api/transactions/{id}</code></td><td>Delete transaction</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/budgets</code></td><td>Budgets with status</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/budgets/alerts</code></td><td>Budget alerts (80%+)</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/reports/monthly</code></td><td>Monthly summary</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/reports/export/csv</code></td><td>Download CSV</td><td>JWT</td></tr>
+                            <tr><td><span class="badge" style="background:rgba(59,130,246,0.1);color:#2563eb">GET</span></td><td><code>/api/reports/export/excel</code></td><td>Download Excel</td><td>JWT</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CTA -->
+                <div style="text-align:center;margin-top:48px;padding:40px;background:var(--bg-card);border-radius:var(--radius-xl);border:1px solid var(--border-color)">
+                    <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:10px">Ready to Get Started?</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:24px">Create your free account and start tracking your finances today.</p>
+                    <a href="register.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Get Started Free</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/utils.js"></script>
+</body>
+</html>

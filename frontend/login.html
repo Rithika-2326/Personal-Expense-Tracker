@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to ExpenseWise — Your Personal Expense Tracker and Budget Management System.">
+    <title>Sign In — ExpenseWise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-bg-orb auth-bg-orb-1"></div>
+        <div class="auth-bg-orb auth-bg-orb-2"></div>
+
+        <div class="auth-card animate-slide-up">
+            <!-- Logo -->
+            <div class="auth-logo">
+                <div class="auth-logo-icon"><i class="fas fa-chart-pie"></i></div>
+                <h1 class="auth-title">Welcome Back!</h1>
+                <p class="auth-subtitle">Sign in to your ExpenseWise account</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        <i class="fas fa-envelope" style="margin-right:6px;opacity:0.6"></i>Email Address
+                    </label>
+                    <input type="email" id="email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                    <div class="form-error" id="email-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-lock" style="margin-right:6px;opacity:0.6"></i>Password
+                    </label>
+                    <div style="position:relative">
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" style="padding-right:42px">
+                        <button type="button" class="password-toggle" data-target="password"
+                            style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.4)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-error" id="password-error"></div>
+                </div>
+
+                <button type="submit" id="login-btn" class="btn btn-primary w-full" style="justify-content:center;padding:12px;font-size:0.95rem">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+
+            <div class="auth-divider">or</div>
+
+            <div style="text-align:center;margin-top:8px">
+                <p style="color:rgba(255,255,255,0.45);font-size:0.875rem">
+                    Don't have an account? 
+                    <a href="register.html" class="auth-link">Create one for free</a>
+                </p>
+                <p style="margin-top:12px">
+                    <a href="index.html" class="auth-link" style="font-size:0.8rem;opacity:0.6">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </p>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div style="position:absolute;top:16px;right:16px">
+                <button class="btn btn-icon" onclick="toggleTheme()" style="background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.6)">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
